@@ -43,4 +43,9 @@ describe("Hai の alt", () => {
     );
     expect(container.querySelector("img")?.getAttribute("alt")).toBe("");
   });
+
+  it("上下逆さでも牌の名前のまま", () => {
+    renderWithTileImages(<Hai hai={HaiKind.ManZu1} inverted />);
+    expect(screen.getByAltText("一萬")).toBeInTheDocument();
+  });
 });
