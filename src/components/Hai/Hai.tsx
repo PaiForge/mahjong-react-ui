@@ -58,16 +58,32 @@ const buildContainerStyle = (
   ];
 };
 
-/** 回転時は元の縦長サイズのまま90度回転させる（overflow: visible で表示） */
-const buildImageStyle = (size: HaiSize, rotated: boolean) => {
+/**
+ * 画像の角度（度）。横向き（`rotated`）の 90 度と上下逆さ（`inverted`）の 180 度を足し、
+ * 0 / 90 / 180 / 270 度のどれかになる
+ */
+const resolveImageRotation = (rotated: boolean, inverted: boolean): number =>
+  (rotated ? 90 : 0) + (inverted ? 180 : 0);
+
+/**
+ * 回転時は元の縦長サイズのまま90度回転させる（overflow: visible で表示）。
+ * 上下逆さは画像だけを回す — コンテナを回すと選択時の持ち上がり（translateY）や
+ * 利用側の style の transform まで逆向きになるため
+ */
+const buildImageStyle = (
+  size: HaiSize,
+  rotated: boolean,
+  inverted: boolean,
+) => {
   const pixels = getHaiSizePixels(size);
+  const rotation = resolveImageRotation(rotated, inverted);
   return [
     styles.image,
     rotated && {
       width: pixels.width - 6,
       height: pixels.height - 6,
-      transform: [{ rotate: "90deg" }],
     },
+    rotation !== 0 && { transform: [{ rotate: `${String(rotation)}deg` }] },
   ];
 };
 
@@ -89,6 +105,7 @@ export const Hai: FC<HaiProps> = ({
   size = "md",
   alt,
   rotated = false,
+  inverted = false,
   highlighted = false,
   dimmed = false,
   selected = false,
@@ -106,7 +123,7 @@ export const Hai: FC<HaiProps> = ({
     style,
   });
 
-  const imageStyle = buildImageStyle(size, rotated);
+  const imageStyle = buildImageStyle(size, rotated, inverted);
 
   const image: ReactNode = (
     <Image

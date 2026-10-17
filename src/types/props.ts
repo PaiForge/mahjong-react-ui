@@ -23,6 +23,14 @@ export interface HaiProps {
    */
   readonly alt?: string;
   readonly rotated?: boolean;
+  /**
+   * 上下逆さ（180 度）に描く。既定は false。
+   *
+   * 実卓で手牌に逆さの牌が混ざる見え方を出すためのもの。`rotated` と組み合わせると
+   * 画像の角度は 270 度になる。寸法・枠・選択時の持ち上がりは `rotated` だけで決まり、
+   * 逆さにしても変わらない（逆さにするのは画像だけで、コンテナは回さない）
+   */
+  readonly inverted?: boolean;
   readonly highlighted?: boolean;
   readonly dimmed?: boolean;
   readonly selected?: boolean;

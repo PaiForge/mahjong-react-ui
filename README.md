@@ -83,6 +83,7 @@ function App() {
 ファイル名は `TILE_IMAGE_FILE_NAMES` が持ちます（裏面は `"back"`）。`resolve` は
 牌の種類を受け取って参照先を返す関数なので、CDN やサイズ別の出し分けも自由です。
 `Hai` の `alt` は省略時に牌の名前（`getHaiName`、例: 一萬・東）になります。
+`inverted` を渡すと牌を上下逆さに描きます（`rotated` と組み合わせると 270 度）。
 
 #### React Native など、静的ファイルを配信できない環境: 同梱画像を使う
 
