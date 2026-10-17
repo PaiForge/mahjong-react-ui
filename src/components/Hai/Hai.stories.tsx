@@ -21,6 +21,9 @@ const meta: Meta<typeof Hai> = {
     rotated: {
       control: { type: "boolean" },
     },
+    inverted: {
+      control: { type: "boolean" },
+    },
     highlighted: {
       control: { type: "boolean" },
     },
@@ -176,6 +179,18 @@ export const States: Story = {
       <div className="flex flex-col items-center gap-1">
         <Hai hai={HaiKind.ManZu1} size="md" rotated />
         <span className="text-sm">Rotated</span>
+      </div>
+      <div className="flex flex-col items-center gap-1">
+        <Hai hai={HaiKind.ManZu1} size="md" inverted />
+        <span className="text-sm">Inverted</span>
+      </div>
+      <div className="flex flex-col items-center gap-1">
+        <Hai hai={HaiKind.ManZu1} size="md" rotated inverted />
+        <span className="text-sm">Rotated + Inverted</span>
+      </div>
+      <div className="flex flex-col items-center gap-1">
+        <Hai hai={HaiKind.ManZu1} size="md" inverted selected />
+        <span className="text-sm">Inverted + Selected</span>
       </div>
     </div>
   ),
