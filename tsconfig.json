@@ -22,16 +22,10 @@
     "exactOptionalPropertyTypes": true,
     "noImplicitOverride": true,
     "resolveJsonModule": true,
-    "isolatedModules": true,
-    "paths": {
-      "@/*": [
-        "./src/*"
-      ]
-    }
+    "isolatedModules": true
   },
   "include": [
-    "src",
-    "stories"
+    "src"
   ],
   "exclude": [
     "node_modules",

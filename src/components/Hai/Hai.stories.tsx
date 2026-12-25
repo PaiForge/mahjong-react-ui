@@ -1,6 +1,9 @@
-import type { Meta, StoryObj } from "@storybook/react";
-import { HaiKind } from "@pai-forge/riichi-mahjong";
+import type { FC } from "react";
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { HaiKind, type HaiKindId } from "@pai-forge/riichi-mahjong";
 import { Hai } from ".";
+import { HAI_SIZES } from "../../theme/haiDimensions";
+import type { HaiSize } from "../../types";
 import {
   createTileImageResolver,
   TileImageProvider,
@@ -13,7 +16,7 @@ const meta: Meta<typeof Hai> = {
   argTypes: {
     size: {
       control: { type: "select" },
-      options: ["xs", "sm", "md", "lg", "xl"],
+      options: HAI_SIZES,
     },
     hai: {
       control: { type: "number", min: 0, max: 33 },
@@ -46,101 +49,61 @@ export const Default: Story = {
   },
 };
 
+/** 数牌の 1〜9 を横一列に並べる。`start` はその色の 1 の牌 */
+const SuuhaiRow: FC<{
+  readonly start: HaiKindId;
+  readonly size: HaiSize;
+}> = ({ start, size }) => (
+  <div className="flex gap-1">
+    {Array.from({ length: 9 }, (_, i) => (
+      <Hai key={i} hai={(start + i) as HaiKindId} size={size} />
+    ))}
+  </div>
+);
+
+/** 字牌（東南西北白發中）の並び順 */
+const JIHAI_KINDS = [
+  HaiKind.Ton,
+  HaiKind.Nan,
+  HaiKind.Sha,
+  HaiKind.Pei,
+  HaiKind.Haku,
+  HaiKind.Hatsu,
+  HaiKind.Chun,
+] as const;
+
+/** 字牌 7 種を横一列に並べる */
+const JihaiRow: FC<{ readonly size: HaiSize }> = ({ size }) => (
+  <div className="flex gap-1">
+    {JIHAI_KINDS.map((hai) => (
+      <Hai key={hai} hai={hai} size={size} />
+    ))}
+  </div>
+);
+
 export const AllManzu: Story = {
-  render: () => (
-    <div className="flex gap-1">
-      {Array.from({ length: 9 }, (_, i) => (
-        <Hai
-          key={i}
-          hai={(HaiKind.ManZu1 + i) as typeof HaiKind.ManZu1}
-          size="md"
-        />
-      ))}
-    </div>
-  ),
+  render: () => <SuuhaiRow start={HaiKind.ManZu1} size="md" />,
 };
 
 export const AllPinzu: Story = {
-  render: () => (
-    <div className="flex gap-1">
-      {Array.from({ length: 9 }, (_, i) => (
-        <Hai
-          key={i}
-          hai={(HaiKind.PinZu1 + i) as typeof HaiKind.PinZu1}
-          size="md"
-        />
-      ))}
-    </div>
-  ),
+  render: () => <SuuhaiRow start={HaiKind.PinZu1} size="md" />,
 };
 
 export const AllSouzu: Story = {
-  render: () => (
-    <div className="flex gap-1">
-      {Array.from({ length: 9 }, (_, i) => (
-        <Hai
-          key={i}
-          hai={(HaiKind.SouZu1 + i) as typeof HaiKind.SouZu1}
-          size="md"
-        />
-      ))}
-    </div>
-  ),
+  render: () => <SuuhaiRow start={HaiKind.SouZu1} size="md" />,
 };
 
 export const AllJihai: Story = {
-  render: () => (
-    <div className="flex gap-1">
-      <Hai hai={HaiKind.Ton} size="md" />
-      <Hai hai={HaiKind.Nan} size="md" />
-      <Hai hai={HaiKind.Sha} size="md" />
-      <Hai hai={HaiKind.Pei} size="md" />
-      <Hai hai={HaiKind.Haku} size="md" />
-      <Hai hai={HaiKind.Hatsu} size="md" />
-      <Hai hai={HaiKind.Chun} size="md" />
-    </div>
-  ),
+  render: () => <JihaiRow size="md" />,
 };
 
 export const AllSuits: Story = {
   render: () => (
     <div className="flex flex-col gap-2">
-      <div className="flex gap-1">
-        {Array.from({ length: 9 }, (_, i) => (
-          <Hai
-            key={i}
-            hai={(HaiKind.ManZu1 + i) as typeof HaiKind.ManZu1}
-            size="sm"
-          />
-        ))}
-      </div>
-      <div className="flex gap-1">
-        {Array.from({ length: 9 }, (_, i) => (
-          <Hai
-            key={i}
-            hai={(HaiKind.PinZu1 + i) as typeof HaiKind.PinZu1}
-            size="sm"
-          />
-        ))}
-      </div>
-      <div className="flex gap-1">
-        {Array.from({ length: 9 }, (_, i) => (
-          <Hai
-            key={i}
-            hai={(HaiKind.SouZu1 + i) as typeof HaiKind.SouZu1}
-            size="sm"
-          />
-        ))}
-      </div>
-      <div className="flex gap-1">
-        <Hai hai={HaiKind.Ton} size="sm" />
-        <Hai hai={HaiKind.Nan} size="sm" />
-        <Hai hai={HaiKind.Sha} size="sm" />
-        <Hai hai={HaiKind.Pei} size="sm" />
-        <Hai hai={HaiKind.Haku} size="sm" />
-        <Hai hai={HaiKind.Hatsu} size="sm" />
-        <Hai hai={HaiKind.Chun} size="sm" />
-      </div>
+      <SuuhaiRow start={HaiKind.ManZu1} size="sm" />
+      <SuuhaiRow start={HaiKind.PinZu1} size="sm" />
+      <SuuhaiRow start={HaiKind.SouZu1} size="sm" />
+      <JihaiRow size="sm" />
     </div>
   ),
 };
@@ -148,11 +111,9 @@ export const AllSuits: Story = {
 export const Sizes: Story = {
   render: () => (
     <div className="flex items-end gap-2">
-      <Hai hai={HaiKind.Chun} size="xs" />
-      <Hai hai={HaiKind.Chun} size="sm" />
-      <Hai hai={HaiKind.Chun} size="md" />
-      <Hai hai={HaiKind.Chun} size="lg" />
-      <Hai hai={HaiKind.Chun} size="xl" />
+      {HAI_SIZES.map((size) => (
+        <Hai key={size} hai={HaiKind.Chun} size={size} />
+      ))}
     </div>
   ),
 };

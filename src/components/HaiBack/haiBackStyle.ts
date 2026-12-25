@@ -15,8 +15,8 @@ import { getHaiSizePixels } from "../../utils";
  */
 const COLOR_FILTER_CLASSES: Record<HaiBackColor, string> = {
   red: "",
-  blue: "hue-rotate-[200deg] saturate-[1.2]",
-  yellow: "hue-rotate-[60deg] saturate-[1.3] brightness-110",
+  blue: "hue-rotate-200 saturate-[1.2]",
+  yellow: "hue-rotate-60 saturate-[1.3] brightness-110",
 };
 
 /**

@@ -1,51 +1,26 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
-import dts from "vite-plugin-dts";
-import svgr from "vite-plugin-svgr";
 import { resolve } from "path";
 
 export default defineConfig({
-  plugins: [
-    react(),
-    svgr({
-      svgrOptions: {
-        // SVGをReactコンポーネントに変換する際のオプション
-        plugins: ["@svgr/plugin-svgo", "@svgr/plugin-jsx"],
-        svgoConfig: {
-          plugins: [
-            {
-              name: "preset-default",
-              params: {
-                overrides: {
-                  removeViewBox: false,
-                },
-              },
-            },
-          ],
-        },
-      },
-    }),
-    dts({
-      insertTypesEntry: true,
-      include: ["src"],
-      exclude: ["**/*.test.ts", "**/*.test.tsx", "**/*.stories.tsx", "src/test/**"],
-    }),
-  ],
+  plugins: [react()],
   build: {
     lib: {
       // 画像本体（base64 の data URI、2MB 超）は bundled-images にだけ入れる。
       // index から画像のモジュールを参照しないことは scripts/assert-no-inline-images.mjs が
       // ビルドの最後に検査する
       entry: {
-        index: resolve(__dirname, "src/index.ts"),
-        "bundled-images": resolve(__dirname, "src/bundled-images.ts"),
+        index: resolve(import.meta.dirname, "src/index.ts"),
+        "bundled-images": resolve(import.meta.dirname, "src/bundled-images.ts"),
       },
       name: "MahjongReactUI",
-      formats: ["es", "cjs"],
-      fileName: (format, entryName) =>
-        `${entryName}.${format === "es" ? "js" : "cjs"}`,
+      // ESM だけを出す。依存の @pai-forge/riichi-mahjong が ESM 専用で、CJS を出しても
+      // require できないため。require() する利用側には package.json の exports の
+      // "default" で同じ ESM を渡す（Node の require(esm)）
+      formats: ["es"],
+      fileName: (_format, entryName) => `${entryName}.js`,
     },
-    rollupOptions: {
+    rolldownOptions: {
       external: ["react", "react-dom", "react/jsx-runtime", "@pai-forge/riichi-mahjong", "react-native"],
       output: {
         globals: {
@@ -59,10 +34,5 @@ export default defineConfig({
     },
     cssCodeSplit: false,
     sourcemap: true,
-  },
-  resolve: {
-    alias: {
-      "@": resolve(__dirname, "./src"),
-    },
   },
 });

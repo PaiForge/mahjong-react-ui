@@ -98,7 +98,9 @@ describe("TileImageProvider", () => {
   it("Provider が無ければ描けない（同梱画像へ黙って戻らない）", () => {
     // 戻ると、メインのエントリが画像本体を抱える構造に逆戻りする。
     // React が例外を console.error にも流すので、その出力は黙らせる
-    const silence = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    const silence = vi
+      .spyOn(console, "error")
+      .mockImplementation(() => undefined);
     expect(() => render(<Hai hai={HaiKind.ManZu1} />)).toThrow(
       /TileImageProvider/,
     );

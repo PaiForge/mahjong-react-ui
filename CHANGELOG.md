@@ -1,3 +1,59 @@
+## 0.8.0 (2026-12-25)
+
+### Added
+
+- `HaiBackProps` の `color` の型 `HaiBackColor` を公開した
+
+### Changed
+
+- `Hai` の影を `shadow*`（`shadowColor` など）と `elevation` から `boxShadow` に変えた。
+  react-native-web が `shadow*` を非推奨にし、牌を描くたびに開発時の警告
+  （`"shadow*" style props are deprecated. Use "boxShadow".`）を出していたため。
+  Web の見た目は変わらない（出力される `box-shadow` は同じ値）。React Native では
+  `boxShadow` を描ける 0.76 以降（New Architecture）が必要で、それより古い環境では影が出ない。
+  Android の影は `elevation` ではなく `boxShadow` で描かれる
+- 配布する CSS（`@pai-forge/mahjong-react-ui/styles.css`）を Tailwind CSS 4 で生成するようにした。
+  利用側に次の影響がある
+  - **対応ブラウザの下限が上がる**: Safari 16.4 / Chrome 111 / Firefox 128 以上が必要になる
+    （Tailwind CSS 4 が `@property`・`color-mix()`・カスケードレイヤーに依存するため）。
+    これより古いブラウザを対象にするアプリは 0.7.x に留まる
+  - CSS 全体がカスケードレイヤー（`@layer theme, base, components, utilities`）に入る。
+    レイヤーに入っていない利用側の CSS は、詳細度にかかわらずこのライブラリのスタイル
+    （同梱しているリセット CSS を含む）より優先されるようになる
+  - 余白や色などの値を `:root` の CSS 変数（`--spacing`、`--radius-sm`、`--color-gray-*` など）
+    から引くようになる。利用側が同じ名前の変数を別の値で定義していると、`Tehai` / `Furo` の
+    牌の間隔などがその値に従う
+  - 同梱しているリセット CSS（preflight）が Tailwind CSS 4 のものになる（`button` に
+    `cursor: pointer` を付けなくなる、プレースホルダの色が文字色の 50% になる、など）。
+    既定のボーダー色は従来の値を保っている
+  - 牌サイズのクラス（`w-hai-*` / `h-hai-*`）の寸法、`shadow-hai` / `shadow-hai-back` の影、
+    `HaiBack` の色フィルタの値は変わらない。`HaiBack` が内部で使うクラス名は
+    `hue-rotate-[200deg]` → `hue-rotate-200`、`hue-rotate-[60deg]` → `hue-rotate-60`、
+    `rounded` → `rounded-sm` に変わった（出力する宣言は同じ）
+- **破壊的変更**: ESM 専用にし、CommonJS 版（`dist/index.cjs` / `dist/bundled-images.cjs`）の
+  同梱をやめた。依存する `@pai-forge/riichi-mahjong` が ESM 専用のため、Node.js で `require()`
+  すると必ず `ERR_PACKAGE_PATH_NOT_EXPORTED` で失敗していた。`exports` の条件を `import` /
+  `require` から `default` に変え、ES モジュールの `require()` に標準で対応した Node.js
+  （20.19 以降の 20 系、または 22.12 以降）では `require()` でも読めるようにした。
+  `import` で使っている場合の変更は不要
+
+### Removed
+
+- **破壊的変更**: `HaiProps` から `className` を削除した。受け取っても使っておらず、渡しても
+  何も起きなかった。渡している TypeScript のコードは型エラーになるので、指定を外す
+
+### Fixed
+
+- `Hai` に `alt=""` と `onClick` を同時に渡すと、ボタンのラベル（`accessibilityLabel`）まで
+  空になり、名前の無いボタンになっていた不具合を修正した。押せる牌のラベルは、`alt` が
+  空文字のとき牌の名前（`getHaiName`）にする。画像の `alt` は従来どおり空のまま
+- `Furo` が `furo` prop だけを見て `mentsu.furo` を無視していた不具合を修正した。
+  副露情報を持つ槓子を `mentsu` だけで渡すと暗槓（両端が裏向き）として描かれ、
+  順子・刻子でも横向きの牌が出なかった。`furo` prop が無いときは `mentsu.furo` を使う
+  （`furo` prop があればそちらを優先）。`Tehai` の描画は変わらない
+- README のコード例が、公開していない `HaiKind` を `@pai-forge/mahjong-react-ui` から
+  import していたのを、`@pai-forge/riichi-mahjong` からの import に直した
+
 ## 0.7.0 (2026-10-17)
 
 ### Added

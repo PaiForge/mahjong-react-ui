@@ -1,5 +1,5 @@
-// メインのエントリ（dist/index.js / index.cjs）に画像本体（base64 の data URI）が
-// 入っていないことを確かめる。画像は別エントリ（dist/bundled-images.*）だけが持つ。
+// メインのエントリ（dist/index.js）に画像本体（base64 の data URI）が
+// 入っていないことを確かめる。画像は別エントリ（dist/bundled-images.js）だけが持つ。
 // `pnpm build` の最後に走り、画像を参照するモジュールがメインのエントリへ
 // 紛れ込んだ（= 利用側のバンドルが 2MB 超太る）時点でビルドを落とす。
 import { readFileSync } from "node:fs";
@@ -9,8 +9,8 @@ import { fileURLToPath } from "node:url";
 const dist = join(dirname(fileURLToPath(import.meta.url)), "..", "dist");
 const DATA_URI = "data:image/";
 
-const mustNotHave = ["index.js", "index.cjs"];
-const mustHave = ["bundled-images.js", "bundled-images.cjs"];
+const mustNotHave = ["index.js"];
+const mustHave = ["bundled-images.js"];
 
 for (const name of mustNotHave) {
   const source = readFileSync(join(dist, name), "utf8");
@@ -34,5 +34,5 @@ for (const name of mustHave) {
 }
 
 console.log(
-  "dist/index.* に画像本体は無く、dist/bundled-images.* が 35 枚を持つ",
+  "dist/index.js に画像本体は無く、dist/bundled-images.js が 35 枚を持つ",
 );

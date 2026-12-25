@@ -5,11 +5,12 @@ import type {
   CompletedMentsu,
   Furo as FuroType,
 } from "@pai-forge/riichi-mahjong";
+import type { HAI_SIZES } from "../theme/haiDimensions";
 
 /**
- * 牌のサイズバリアント
+ * 牌のサイズバリアント（`"xs"` 〜 `"xl"`）。一覧は `HAI_SIZES` が持つ
  */
-export type HaiSize = "xs" | "sm" | "md" | "lg" | "xl";
+export type HaiSize = (typeof HAI_SIZES)[number];
 
 /**
  * 牌コンポーネントのProps
@@ -19,7 +20,9 @@ export interface HaiProps {
   readonly size?: HaiSize;
   /**
    * 画像の代替テキスト。省略時は牌の名前（`getHaiName`、例: 一萬・東）。
-   * 装飾として並べるだけで読み上げ不要なら `""` を渡す
+   * 装飾として並べるだけで読み上げ不要なら `""` を渡す。
+   * 押せる牌（`onClick` あり）のボタンのラベルにも使うが、`""` のときは
+   * ボタンのラベルだけ牌の名前になる（名前の無いボタンを作らない）
    */
   readonly alt?: string;
   readonly rotated?: boolean;
@@ -35,7 +38,6 @@ export interface HaiProps {
   readonly dimmed?: boolean;
   readonly selected?: boolean;
   readonly onClick?: (hai: HaiKindId) => void;
-  readonly className?: string;
   readonly style?: StyleProp<ViewStyle>;
 }
 
@@ -71,6 +73,10 @@ export interface TehaiProps {
  */
 export interface FuroProps {
   readonly mentsu: CompletedMentsu;
+  /**
+   * 副露情報（鳴き元・鳴きの種類）。省略時は `mentsu.furo` を使う。
+   * どちらにも無い槓子は暗槓（両端が裏向き）として描く
+   */
   readonly furo?: FuroType;
   readonly size?: HaiSize;
   readonly className?: string;

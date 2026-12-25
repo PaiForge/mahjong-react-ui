@@ -94,7 +94,8 @@ const buildImageStyle = (
  * 高品質な麻雀牌を描画します。
  *
  * 画像の参照先は `TileImageProvider` で差し替えられる（既定は同梱の data URI）。
- * `alt` は省略時に牌の名前になる。
+ * `alt` は省略時に牌の名前になる。押せる牌のラベルも `alt` に従うが、
+ * `alt` が空文字のときは牌の名前にする（名前の無いボタンを作らない）。
  *
  * 押せる牌（`onClick` あり）だけを `Pressable` で包む。押せない牌まで `Pressable` に
  * すると、React Native ではタッチを最も内側の `Pressable` が受け取るため、
@@ -125,10 +126,12 @@ export const Hai: FC<HaiProps> = ({
 
   const imageStyle = buildImageStyle(size, rotated, inverted);
 
+  const haiName = getHaiName(hai);
+
   const image: ReactNode = (
     <Image
       source={tileImageSource}
-      alt={alt ?? getHaiName(hai)}
+      alt={alt ?? haiName}
       style={imageStyle}
       resizeMode="contain"
     />
@@ -145,7 +148,8 @@ export const Hai: FC<HaiProps> = ({
       }}
       style={containerStyle}
       accessibilityRole="button"
-      accessibilityLabel={alt ?? getHaiName(hai)}
+      // 画像を装飾扱い（alt=""）にしても、ボタンには名前が要る
+      accessibilityLabel={alt === undefined || alt === "" ? haiName : alt}
     >
       {image}
     </Pressable>
@@ -163,12 +167,10 @@ const styles = StyleSheet.create({
     padding: 2, // p-0.5
     justifyContent: "center",
     alignItems: "center",
-    // Shadow (shadow-hai)
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.15,
-    shadowRadius: 2,
-    elevation: 2,
+    // Shadow (shadow-hai)。react-native-web が shadow* を非推奨にしたので boxShadow で描く。
+    // React Native では 0.76 以降（New Architecture）で描かれる。Android の elevation は
+    // boxShadow と二重になるので併用しない
+    boxShadow: "0px 1px 2px rgba(0,0,0,0.15)",
   },
   image: {
     width: "100%",

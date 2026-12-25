@@ -7,8 +7,17 @@
 ## インストール
 
 ```bash
-npm install @pai-forge/mahjong-react-ui
+npm install @pai-forge/mahjong-react-ui @pai-forge/riichi-mahjong
 ```
+
+牌の種類（`HaiKind`）や面子・副露の型は
+[`@pai-forge/riichi-mahjong`](https://www.npmjs.com/package/@pai-forge/riichi-mahjong)
+が持ちます（このパッケージからは再公開していません）。コード例のように直接 import
+するので、あわせてインストールしてください。
+
+このパッケージは ESM 専用です。`import` で読み込んでください。CommonJS から `require()` で
+読む場合は、ES モジュールの `require()` に標準で対応した Node.js（20.19 以降の 20 系、
+または 22.12 以降）が必要です。
 
 ## 対応プラットフォーム
 
@@ -38,7 +47,8 @@ pnpm dev
 ### コード例
 
 ```tsx
-import { Hai, HaiKind } from '@pai-forge/mahjong-react-ui';
+import { Hai } from '@pai-forge/mahjong-react-ui';
+import { HaiKind } from '@pai-forge/riichi-mahjong';
 
 function App() {
   // 牌はルートの TileImageProvider（次の節）の配下で描く
@@ -60,10 +70,10 @@ function App() {
 ```tsx
 import {
   Hai,
-  HaiKind,
   TileImageProvider,
   createTileImageResolver,
 } from '@pai-forge/mahjong-react-ui';
+import { HaiKind } from '@pai-forge/riichi-mahjong';
 
 // /tiles/Man1.webp のように配信している場合
 const resolveTileImage = createTileImageResolver({
@@ -92,7 +102,8 @@ function App() {
 入っていないので、静的ファイルに切り替えた web アプリのバンドルは太りません。
 
 ```tsx
-import { Hai, HaiKind, TileImageProvider } from '@pai-forge/mahjong-react-ui';
+import { Hai, TileImageProvider } from '@pai-forge/mahjong-react-ui';
+import { HaiKind } from '@pai-forge/riichi-mahjong';
 import { resolveBundledTileImage } from '@pai-forge/mahjong-react-ui/bundled-images';
 
 function App() {
