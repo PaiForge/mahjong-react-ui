@@ -1,22 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { HaiKind } from "@pai-forge/riichi-mahjong";
-import { renderWithTileImages } from "../../test/render-with-tile-images";
-import { Hai } from "./Hai";
-import type { HaiProps } from "../../types";
-
-/** 描いた牌のコンテナと画像の style 属性を返す */
-const renderStyles = (props: Omit<HaiProps, "hai">) => {
-  const { container } = renderWithTileImages(
-    <Hai hai={HaiKind.ManZu1} {...props} />,
-  );
-  const wrapper = container.firstElementChild;
-  // react-native-web は Image を背景画像の div と img の組で描く。角度は img の親に付く
-  const imageBox = container.querySelector("img")?.parentElement;
-  return {
-    wrapper: wrapper?.getAttribute("style") ?? "",
-    image: imageBox?.getAttribute("style") ?? "",
-  };
-};
+import { renderHaiStyles as renderStyles } from "../../test/render-hai-styles";
 
 describe("Hai の上下逆さ（inverted）", () => {
   it.each([
