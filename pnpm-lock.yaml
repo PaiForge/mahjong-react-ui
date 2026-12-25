@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@pai-forge/riichi-mahjong':
-        specifier: ^1.0.0
-        version: 1.1.1
+        specifier: ^1.1.2
+        version: 1.1.2
     devDependencies:
       '@eslint/js':
         specifier: ^9.39.2
@@ -25,13 +25,13 @@ importers:
         specifier: ^4.3.5
         version: 4.3.5
       '@testing-library/dom':
-        specifier: ^10.4.1
+        specifier: ^10.4.2
         version: 10.4.2
       '@testing-library/jest-dom':
         specifier: ^6.9.1
         version: 6.9.1
       '@testing-library/react':
-        specifier: ^16.1.0
+        specifier: ^16.3.3
         version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@18.3.7(@types/react@18.3.33))(@types/react@18.3.33)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@types/node':
         specifier: ^22.10.2
@@ -58,10 +58,10 @@ importers:
         specifier: ^25.0.1
         version: 25.0.1
       postcss:
-        specifier: ^8.4.49
+        specifier: ^8.5.35
         version: 8.5.35
       prettier:
-        specifier: ^3.4.2
+        specifier: ^3.10.3
         version: 3.10.3
       react:
         specifier: ^18.3.1
@@ -85,7 +85,7 @@ importers:
         specifier: ^5.9.3
         version: 5.9.3
       typescript-eslint:
-        specifier: ^8.18.2
+        specifier: ^8.77.0
         version: 8.77.0(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3)
       vite:
         specifier: ^6.4.6
@@ -1005,8 +1005,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@pai-forge/riichi-mahjong@1.1.1':
-    resolution: {integrity: sha512-tX1YVwcvDF7ubVu07pUhgOGPoDlQ7yEhEBIo/jYBJyDSvSugmXo77GdBX3cvPnAGMWCnIfeC6+3DtH2+Mw+ZEQ==}
+  '@pai-forge/riichi-mahjong@1.1.2':
+    resolution: {integrity: sha512-FmGFK1BFUGm6GxyuP3viRrN3gBzZ71bSOOWcqBGyBSdkdpcia4bZmMh0a9HmmT+/qCSepi6YCH5Otel10UbPqg==}
     engines: {node: '>=20.0.0'}
 
   '@react-native/assets-registry@0.83.10':
@@ -4339,7 +4339,7 @@ snapshots:
   '@oxc-resolver/binding-win32-x64-msvc@11.21.2':
     optional: true
 
-  '@pai-forge/riichi-mahjong@1.1.1':
+  '@pai-forge/riichi-mahjong@1.1.2':
     dependencies:
       neverthrow: 8.2.0
 
