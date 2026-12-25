@@ -11,13 +11,11 @@
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
-      "import": "./dist/index.js",
-      "require": "./dist/index.cjs"
+      "default": "./dist/index.js"
     },
     "./bundled-images": {
       "types": "./dist/bundled-images.d.ts",
-      "import": "./dist/bundled-images.js",
-      "require": "./dist/bundled-images.cjs"
+      "default": "./dist/bundled-images.js"
     },
     "./styles.css": "./dist/mahjong-react-ui.css",
     "./assets/*": "./assets/*"

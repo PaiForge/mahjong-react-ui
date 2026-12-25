@@ -22,9 +22,11 @@ export default defineConfig({
         "bundled-images": resolve(import.meta.dirname, "src/bundled-images.ts"),
       },
       name: "MahjongReactUI",
-      formats: ["es", "cjs"],
-      fileName: (format, entryName) =>
-        `${entryName}.${format === "es" ? "js" : "cjs"}`,
+      // ESM だけを出す。依存の @pai-forge/riichi-mahjong が ESM 専用で、CJS を出しても
+      // require できないため。require() する利用側には package.json の exports の
+      // "default" で同じ ESM を渡す（Node の require(esm)）
+      formats: ["es"],
+      fileName: (_format, entryName) => `${entryName}.js`,
     },
     rolldownOptions: {
       external: ["react", "react-dom", "react/jsx-runtime", "@pai-forge/riichi-mahjong", "react-native"],

@@ -15,6 +15,10 @@ npm install @pai-forge/mahjong-react-ui @pai-forge/riichi-mahjong
 が持ちます（このパッケージからは再公開していません）。コード例のように直接 import
 するので、あわせてインストールしてください。
 
+このパッケージは ESM 専用です。`import` で読み込んでください。CommonJS から `require()` で
+読む場合は、ES モジュールの `require()` に標準で対応した Node.js（20.19 以降の 20 系、
+または 22.12 以降）が必要です。
+
 ## 対応プラットフォーム
 
 | 公開 API | Web（DOM） | React Native |
