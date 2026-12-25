@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { HaiBack } from ".";
+import { HAI_SIZES } from "../../theme/haiDimensions";
 
 const meta: Meta<typeof HaiBack> = {
     title: "Components/HaiBack",
@@ -8,7 +9,7 @@ const meta: Meta<typeof HaiBack> = {
     argTypes: {
         size: {
             control: { type: "select" },
-            options: ["xs", "sm", "md", "lg", "xl"],
+            options: HAI_SIZES,
         },
         color: {
             control: { type: "select" },
@@ -52,11 +53,9 @@ export const Colors: Story = {
 export const Sizes: Story = {
     render: () => (
         <div className="flex items-end gap-2">
-            <HaiBack size="xs" color="blue" />
-            <HaiBack size="sm" color="blue" />
-            <HaiBack size="md" color="blue" />
-            <HaiBack size="lg" color="blue" />
-            <HaiBack size="xl" color="blue" />
+            {HAI_SIZES.map((size) => (
+                <HaiBack key={size} size={size} color="blue" />
+            ))}
         </div>
     ),
 };

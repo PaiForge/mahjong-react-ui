@@ -13,29 +13,17 @@ for (const [size, { width, height }] of Object.entries(HAI_DIMENSIONS)) {
 
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: ["./src/**/*.{js,ts,jsx,tsx}", "./stories/**/*.{js,ts,jsx,tsx}"],
+  content: ["./src/**/*.{js,ts,jsx,tsx}"],
   theme: {
     extend: {
-      colors: {
-        hai: {
-          bg: "#f8f6f0",
-          border: "#c9c5b8",
-          shadow: "rgba(0, 0, 0, 0.1)",
-          manzu: "#8B4513",
-          pinzu: "#DC143C",
-          souzu: "#228B22",
-          jihai: "#1a1a1a",
-          selected: "#2563EB",
-          highlighted: "#FEF3C7",
-        },
-      },
+      // 牌の色は src/theme/colors.ts の HAI_COLORS だけが持つ（Hai は StyleSheet で描き、
+      // Tailwind の色クラスは使わない）。ここに色を足すと定義が 2 か所になり食い違う
       width: haiWidth,
       height: haiHeight,
-      spacing: {
-        "hai-gap": "2px",
-        "furo-gap": "8px",
-      },
       boxShadow: {
+        // Hai は StyleSheet で影を描くのでこのクラスは使わないが、Hai.tsx のコメントにある
+        // クラス名を Tailwind が拾い、配布する CSS に .shadow-hai が出ている。配布物を
+        // 変えないために残す
         hai: "0 1px 2px rgba(0, 0, 0, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.5)",
         "hai-back": "0 1px 2px rgba(0, 0, 0, 0.15)",
       },

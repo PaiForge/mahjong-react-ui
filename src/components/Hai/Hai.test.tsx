@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { screen, fireEvent } from "@testing-library/react";
+import { renderHaiStyles } from "../../test/render-hai-styles";
 import { renderWithTileImages } from "../../test/render-with-tile-images";
 import { HaiKind } from "@pai-forge/riichi-mahjong";
 import { Hai } from "./Hai";
@@ -46,28 +47,18 @@ describe("Hai", () => {
 
   // react-native(-web) 実装では、状態はインラインスタイル（色・opacity・transform）で表現される
   it("should apply highlighted styling (yellow border)", () => {
-    const { container } = renderWithTileImages(
-      <Hai hai={HaiKind.ManZu1} highlighted />,
+    expect(renderHaiStyles({ highlighted: true }).wrapper).toContain(
+      "rgb(250, 204, 21)",
     );
-    const wrapper = container.firstChild as HTMLElement;
-    expect(wrapper.getAttribute("style")).toContain("rgb(250, 204, 21)");
   });
 
   it("should apply selected styling (blue border + lift)", () => {
-    const { container } = renderWithTileImages(
-      <Hai hai={HaiKind.ManZu1} selected />,
-    );
-    const wrapper = container.firstChild as HTMLElement;
-    const style = wrapper.getAttribute("style") ?? "";
+    const style = renderHaiStyles({ selected: true }).wrapper;
     expect(style).toContain("rgb(59, 130, 246)");
     expect(style).toContain("translateY(-4px)");
   });
 
   it("should apply dimmed styling (opacity)", () => {
-    const { container } = renderWithTileImages(
-      <Hai hai={HaiKind.ManZu1} dimmed />,
-    );
-    const wrapper = container.firstChild as HTMLElement;
-    expect(wrapper.getAttribute("style")).toContain("opacity: 0.5");
+    expect(renderHaiStyles({ dimmed: true }).wrapper).toContain("opacity: 0.5");
   });
 });
