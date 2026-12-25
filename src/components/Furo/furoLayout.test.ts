@@ -7,7 +7,12 @@ import {
   type CompletedMentsu,
   type Furo,
 } from "@pai-forge/riichi-mahjong";
-import { getRotatedHaiIndex, isAnkan, NO_ROTATED_INDEX } from "./furoLayout";
+import {
+  getRotatedHaiIndex,
+  isAnkan,
+  NO_ROTATED_INDEX,
+  resolveFuro,
+} from "./furoLayout";
 
 describe("getRotatedHaiIndex", () => {
   it("上家（左）からの鳴きは左端(0)を横向きにする", () => {
@@ -77,5 +82,32 @@ describe("isAnkan", () => {
       hais: [HaiKind.Chun, HaiKind.Chun, HaiKind.Chun],
     };
     expect(isAnkan(koutsu, undefined)).toBe(false);
+  });
+});
+
+describe("resolveFuro", () => {
+  const pon: Furo = {
+    type: FuroType.Pon,
+    from: Tacha.Toimen,
+    nakiHai: HaiKind.Chun,
+  };
+  const koutsu: CompletedMentsu = {
+    type: MentsuType.Koutsu,
+    hais: [HaiKind.Chun, HaiKind.Chun, HaiKind.Chun],
+  };
+
+  it("指定が無ければ面子が持つ副露情報を使う", () => {
+    expect(resolveFuro({ ...koutsu, furo: pon }, undefined)).toBe(pon);
+  });
+
+  it("指定があればそちらを優先する", () => {
+    const fromKamicha: Furo = { ...pon, from: Tacha.Kamicha };
+    expect(resolveFuro({ ...koutsu, furo: pon }, fromKamicha)).toBe(
+      fromKamicha,
+    );
+  });
+
+  it("どちらにも無ければ副露情報なし", () => {
+    expect(resolveFuro(koutsu, undefined)).toBeUndefined();
   });
 });

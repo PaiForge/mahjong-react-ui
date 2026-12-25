@@ -73,6 +73,10 @@ export interface TehaiProps {
  */
 export interface FuroProps {
   readonly mentsu: CompletedMentsu;
+  /**
+   * 副露情報（鳴き元・鳴きの種類）。省略時は `mentsu.furo` を使う。
+   * どちらにも無い槓子は暗槓（両端が裏向き）として描く
+   */
   readonly furo?: FuroType;
   readonly size?: HaiSize;
   readonly className?: string;

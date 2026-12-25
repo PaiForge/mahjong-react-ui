@@ -98,4 +98,77 @@ describe("Furo", () => {
     expect(container.querySelectorAll("img").length).toBe(4);
     expect(countBackTiles(container)).toBe(2);
   });
+
+  describe("furo prop が無いときは mentsu.furo を使う", () => {
+    /**
+     * 横向き（90 度回転）で描かれた牌の位置を返す。
+     * react-native-web は Image を背景画像の div と img の組で描き、角度は img の親に付く
+     */
+    const findRotatedIndices = (container: HTMLElement): readonly number[] =>
+      Array.from(container.querySelectorAll("img")).flatMap((img, index) =>
+        (img.parentElement?.getAttribute("style") ?? "").includes(
+          "rotate(90deg)",
+        )
+          ? [index]
+          : [],
+      );
+
+    it("副露情報を持つ槓子を暗槓（両端が裏向き）として描かない", () => {
+      const { container } = renderWithTileImages(
+        <Furo
+          mentsu={{
+            type: MentsuType.Kantsu,
+            hais: [HaiKind.Haku, HaiKind.Haku, HaiKind.Haku, HaiKind.Haku],
+            furo: {
+              type: FuroType.Daiminkan,
+              from: Tacha.Shimocha,
+              nakiHai: HaiKind.Haku,
+            },
+          }}
+        />,
+      );
+      expect(container.querySelectorAll("img").length).toBe(4);
+      expect(countBackTiles(container)).toBe(0);
+      expect(findRotatedIndices(container)).toEqual([3]);
+    });
+
+    it("鳴き元の位置の牌を横向きにする", () => {
+      const { container } = renderWithTileImages(
+        <Furo
+          mentsu={{
+            type: MentsuType.Koutsu,
+            hais: [HaiKind.Chun, HaiKind.Chun, HaiKind.Chun],
+            furo: {
+              type: FuroType.Pon,
+              from: Tacha.Toimen,
+              nakiHai: HaiKind.Chun,
+            },
+          }}
+        />,
+      );
+      expect(findRotatedIndices(container)).toEqual([1]);
+    });
+
+    it("furo prop があればそちらを優先する", () => {
+      const { container } = renderWithTileImages(
+        <Furo
+          mentsu={{
+            type: MentsuType.Koutsu,
+            hais: [HaiKind.Chun, HaiKind.Chun, HaiKind.Chun],
+            furo: {
+              type: FuroType.Pon,
+              from: Tacha.Toimen,
+              nakiHai: HaiKind.Chun,
+            },
+          }}
+          furo={{
+            type: FuroType.Pon,
+            from: Tacha.Kamicha,
+            nakiHai: HaiKind.Chun,
+          }}
+        />,
+      );
+      expect(findRotatedIndices(container)).toEqual([0]);
+    });
+  });
 });

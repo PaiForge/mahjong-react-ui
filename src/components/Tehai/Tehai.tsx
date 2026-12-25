@@ -73,13 +73,9 @@ export const Tehai: FC<TehaiProps> = ({
       {/* 副露（開いた面子） */}
       {exposed.length > 0 && (
         <div className={exposedClasses}>
-          {exposed.map((mentsu: CompletedMentsu, index: number) => {
-            const props =
-              mentsu.furo !== undefined
-                ? { mentsu, furo: mentsu.furo, size }
-                : { mentsu, size };
-            return <Furo key={index} {...props} />;
-          })}
+          {exposed.map((mentsu: CompletedMentsu, index: number) => (
+            <Furo key={index} mentsu={mentsu} size={size} />
+          ))}
         </div>
       )}
     </div>
