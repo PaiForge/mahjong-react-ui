@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 import { HaiKind, MentsuType, FuroType, Tacha } from "@pai-forge/riichi-mahjong";
 import { Tehai } from ".";
+import type { TehaiProps } from "../../types";
 
 const meta: Meta<typeof Tehai> = {
     title: "Components/Tehai",
@@ -18,50 +19,36 @@ const meta: Meta<typeof Tehai> = {
 export default meta;
 type Story = StoryObj<typeof Tehai>;
 
+/** 門前の手牌（純手牌 13 枚・副露なし）。副露の無いストーリーで共用する */
+const MENZEN_TEHAI: TehaiProps["tehai"] = {
+    closed: [
+        HaiKind.ManZu1,
+        HaiKind.ManZu2,
+        HaiKind.ManZu3,
+        HaiKind.PinZu4,
+        HaiKind.PinZu5,
+        HaiKind.PinZu6,
+        HaiKind.SouZu7,
+        HaiKind.SouZu8,
+        HaiKind.SouZu9,
+        HaiKind.Ton,
+        HaiKind.Ton,
+        HaiKind.Haku,
+        HaiKind.Haku,
+    ],
+    exposed: [],
+};
+
 export const ClosedHand: Story = {
     args: {
-        tehai: {
-            closed: [
-                HaiKind.ManZu1,
-                HaiKind.ManZu2,
-                HaiKind.ManZu3,
-                HaiKind.PinZu4,
-                HaiKind.PinZu5,
-                HaiKind.PinZu6,
-                HaiKind.SouZu7,
-                HaiKind.SouZu8,
-                HaiKind.SouZu9,
-                HaiKind.Ton,
-                HaiKind.Ton,
-                HaiKind.Haku,
-                HaiKind.Haku,
-            ],
-            exposed: [],
-        },
+        tehai: MENZEN_TEHAI,
         size: "md",
     },
 };
 
 export const WithTsumo: Story = {
     args: {
-        tehai: {
-            closed: [
-                HaiKind.ManZu1,
-                HaiKind.ManZu2,
-                HaiKind.ManZu3,
-                HaiKind.PinZu4,
-                HaiKind.PinZu5,
-                HaiKind.PinZu6,
-                HaiKind.SouZu7,
-                HaiKind.SouZu8,
-                HaiKind.SouZu9,
-                HaiKind.Ton,
-                HaiKind.Ton,
-                HaiKind.Haku,
-                HaiKind.Haku,
-            ],
-            exposed: [],
-        },
+        tehai: MENZEN_TEHAI,
         tsumo: HaiKind.Chun,
         size: "md",
     },
@@ -188,24 +175,7 @@ export const Interactive: Story = {
         return (
             <div className="flex flex-col gap-4">
                 <Tehai
-                    tehai={{
-                        closed: [
-                            HaiKind.ManZu1,
-                            HaiKind.ManZu2,
-                            HaiKind.ManZu3,
-                            HaiKind.PinZu4,
-                            HaiKind.PinZu5,
-                            HaiKind.PinZu6,
-                            HaiKind.SouZu7,
-                            HaiKind.SouZu8,
-                            HaiKind.SouZu9,
-                            HaiKind.Ton,
-                            HaiKind.Ton,
-                            HaiKind.Haku,
-                            HaiKind.Haku,
-                        ],
-                        exposed: [],
-                    }}
+                    tehai={MENZEN_TEHAI}
                     size="lg"
                     onHaiClick={handleClick}
                     selectedIndices={selectedIndices}
