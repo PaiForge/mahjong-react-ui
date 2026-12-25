@@ -40,8 +40,8 @@
     "build:storybook": "storybook build",
     "test": "vitest",
     "test:coverage": "vitest --coverage",
-    "lint": "eslint src --max-warnings=0",
-    "lint:fix": "eslint src --fix",
+    "lint": "oxlint src --deny-warnings --report-unused-disable-directives",
+    "lint:fix": "oxlint src --fix",
     "format": "prettier --write src",
     "format:check": "prettier --check src",
     "typecheck": "tsc --noEmit",
@@ -55,7 +55,6 @@
     "@pai-forge/riichi-mahjong": "^1.1.2"
   },
   "devDependencies": {
-    "@eslint/js": "^10.0.1",
     "@storybook/addon-docs": "^11.1.0",
     "@storybook/react-vite": "^11.1.0",
     "@tailwindcss/postcss": "^4.3.5",
@@ -66,9 +65,9 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.4.0",
-    "eslint": "^10.17.0",
-    "eslint-config-prettier": "^10.2.0",
     "jsdom": "^29.1.1",
+    "oxlint": "^1.99.0",
+    "oxlint-tsgolint": "^7.1.2000",
     "postcss": "^8.5.35",
     "prettier": "^3.10.3",
     "react": "^19.3.1",
@@ -78,7 +77,6 @@
     "storybook": "^11.1.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.77.0",
     "vite": "^8.4.6",
     "vite-plugin-dts": "^5.1.2",
     "vitest": "^5.1.2"
