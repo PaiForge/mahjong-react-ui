@@ -1,6 +1,5 @@
 import type { StorybookConfig } from "@storybook/react-vite";
 import { resolve } from "path";
-import svgr from "vite-plugin-svgr";
 
 const config: StorybookConfig = {
   stories: ["../src/components/**/*.stories.@(js|jsx|ts|tsx)"],
@@ -24,27 +23,6 @@ const config: StorybookConfig = {
       ...(config.optimizeDeps.include ?? []),
       "riichi-mahjong",
     ];
-    // SVGRプラグインを追加
-    config.plugins = config.plugins ?? [];
-    config.plugins.push(
-      svgr({
-        svgrOptions: {
-          plugins: ["@svgr/plugin-svgo", "@svgr/plugin-jsx"],
-          svgoConfig: {
-            plugins: [
-              {
-                name: "preset-default",
-                params: {
-                  overrides: {
-                    removeViewBox: false,
-                  },
-                },
-              },
-            ],
-          },
-        },
-      }),
-    );
     return config;
   },
 };
