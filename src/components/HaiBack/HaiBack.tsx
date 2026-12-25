@@ -26,7 +26,7 @@ export const HaiBack: FC<HaiBackProps> = ({
     "inline-block",
     "relative",
     "overflow-hidden",
-    "rounded",
+    "rounded-sm",
     "shadow-hai-back",
     "box-border",
     width,

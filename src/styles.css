@@ -1,3 +1,47 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+
+@theme {
+  --width-hai-xs: 24px;
+  --width-hai-xs-rotated: 34px;
+  --width-hai-sm: 32px;
+  --width-hai-sm-rotated: 45px;
+  --width-hai-md: 44px;
+  --width-hai-md-rotated: 62px;
+  --width-hai-lg: 56px;
+  --width-hai-lg-rotated: 78px;
+  --width-hai-xl: 72px;
+  --width-hai-xl-rotated: 101px;
+
+  --height-hai-xs: 34px;
+  --height-hai-xs-rotated: 24px;
+  --height-hai-sm: 45px;
+  --height-hai-sm-rotated: 32px;
+  --height-hai-md: 62px;
+  --height-hai-md-rotated: 44px;
+  --height-hai-lg: 78px;
+  --height-hai-lg-rotated: 56px;
+  --height-hai-xl: 101px;
+  --height-hai-xl-rotated: 72px;
+
+  --shadow-hai:
+    0 1px 2px rgba(0, 0, 0, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  --shadow-hai-back: 0 1px 2px rgba(0, 0, 0, 0.15);
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
