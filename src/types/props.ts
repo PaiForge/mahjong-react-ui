@@ -19,7 +19,9 @@ export interface HaiProps {
   readonly size?: HaiSize;
   /**
    * 画像の代替テキスト。省略時は牌の名前（`getHaiName`、例: 一萬・東）。
-   * 装飾として並べるだけで読み上げ不要なら `""` を渡す
+   * 装飾として並べるだけで読み上げ不要なら `""` を渡す。
+   * 押せる牌（`onClick` あり）のボタンのラベルにも使うが、`""` のときは
+   * ボタンのラベルだけ牌の名前になる（名前の無いボタンを作らない）
    */
   readonly alt?: string;
   readonly rotated?: boolean;

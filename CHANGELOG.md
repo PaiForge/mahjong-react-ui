@@ -1,3 +1,11 @@
+## Unreleased
+
+### Fixed
+
+- `Hai` に `alt=""` と `onClick` を同時に渡すと、ボタンのラベル（`accessibilityLabel`）まで
+  空になり、名前の無いボタンになっていた不具合を修正した。押せる牌のラベルは、`alt` が
+  空文字のとき牌の名前（`getHaiName`）にする。画像の `alt` は従来どおり空のまま
+
 ## 0.7.0 (2026-10-17)
 
 ### Added
