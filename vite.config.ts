@@ -1,17 +1,9 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
-import dts from "vite-plugin-dts";
 import { resolve } from "path";
 
 export default defineConfig({
-  plugins: [
-    react(),
-    dts({
-      insertTypesEntry: true,
-      include: ["src"],
-      exclude: ["**/*.test.ts", "**/*.test.tsx", "**/*.stories.tsx", "src/test/**"],
-    }),
-  ],
+  plugins: [react()],
   build: {
     lib: {
       // 画像本体（base64 の data URI、2MB 超）は bundled-images にだけ入れる。
