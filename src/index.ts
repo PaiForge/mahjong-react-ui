@@ -25,6 +25,7 @@ export type {
   HaiSize,
   HaiProps,
   HaiBackProps,
+  HaiBackColor,
   TehaiProps,
   FuroProps,
 } from "./types";

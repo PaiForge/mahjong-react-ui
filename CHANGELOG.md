@@ -1,5 +1,9 @@
 ## Unreleased
 
+### Added
+
+- `HaiBackProps` の `color` の型 `HaiBackColor` を公開した
+
 ### Fixed
 
 - `Hai` に `alt=""` と `onClick` を同時に渡すと、ボタンのラベル（`accessibilityLabel`）まで
