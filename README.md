@@ -7,8 +7,13 @@
 ## インストール
 
 ```bash
-npm install @pai-forge/mahjong-react-ui
+npm install @pai-forge/mahjong-react-ui @pai-forge/riichi-mahjong
 ```
+
+牌の種類（`HaiKind`）や面子・副露の型は
+[`@pai-forge/riichi-mahjong`](https://www.npmjs.com/package/@pai-forge/riichi-mahjong)
+が持ちます（このパッケージからは再公開していません）。コード例のように直接 import
+するので、あわせてインストールしてください。
 
 ## 対応プラットフォーム
 
@@ -38,7 +43,8 @@ pnpm dev
 ### コード例
 
 ```tsx
-import { Hai, HaiKind } from '@pai-forge/mahjong-react-ui';
+import { Hai } from '@pai-forge/mahjong-react-ui';
+import { HaiKind } from '@pai-forge/riichi-mahjong';
 
 function App() {
   // 牌はルートの TileImageProvider（次の節）の配下で描く
@@ -60,10 +66,10 @@ function App() {
 ```tsx
 import {
   Hai,
-  HaiKind,
   TileImageProvider,
   createTileImageResolver,
 } from '@pai-forge/mahjong-react-ui';
+import { HaiKind } from '@pai-forge/riichi-mahjong';
 
 // /tiles/Man1.webp のように配信している場合
 const resolveTileImage = createTileImageResolver({
@@ -92,7 +98,8 @@ function App() {
 入っていないので、静的ファイルに切り替えた web アプリのバンドルは太りません。
 
 ```tsx
-import { Hai, HaiKind, TileImageProvider } from '@pai-forge/mahjong-react-ui';
+import { Hai, TileImageProvider } from '@pai-forge/mahjong-react-ui';
+import { HaiKind } from '@pai-forge/riichi-mahjong';
 import { resolveBundledTileImage } from '@pai-forge/mahjong-react-ui/bundled-images';
 
 function App() {

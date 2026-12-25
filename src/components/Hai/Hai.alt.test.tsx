@@ -49,3 +49,26 @@ describe("Hai の alt", () => {
     expect(screen.getByAltText("一萬")).toBeInTheDocument();
   });
 });
+
+describe("押せる Hai のラベル", () => {
+  const noop = (): void => undefined;
+
+  it("既定で牌の名前になる", () => {
+    renderWithTileImages(<Hai hai={HaiKind.ManZu1} onClick={noop} />);
+    expect(screen.getByRole("button", { name: "一萬" })).toBeInTheDocument();
+  });
+
+  it("alt を渡せばそれを使う", () => {
+    renderWithTileImages(<Hai hai={HaiKind.Ton} alt="場風" onClick={noop} />);
+    expect(screen.getByRole("button", { name: "場風" })).toBeInTheDocument();
+  });
+
+  it("alt が空文字でも牌の名前になる（名前の無いボタンにしない）", () => {
+    const { container } = renderWithTileImages(
+      <Hai hai={HaiKind.Ton} alt="" onClick={noop} />,
+    );
+    expect(screen.getByRole("button", { name: "東" })).toBeInTheDocument();
+    // 画像の alt は空のまま（ボタンのラベルと二重に読み上げない）
+    expect(container.querySelector("img")?.getAttribute("alt")).toBe("");
+  });
+});

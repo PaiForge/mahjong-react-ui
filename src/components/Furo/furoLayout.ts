@@ -15,6 +15,19 @@ import {
 export const NO_ROTATED_INDEX = -1;
 
 /**
+ * 表示に使う副露情報を決める。
+ *
+ * 指定（`Furo` の `furo` prop）があればそれを、無ければ面子が持つ副露情報
+ * （`mentsu.furo`）を使う。どちらにも無ければ副露情報なし（槓子なら暗槓）。
+ */
+export function resolveFuro(
+  mentsu: CompletedMentsu,
+  furo: Furo | undefined,
+): Furo | undefined {
+  return furo ?? mentsu.furo;
+}
+
+/**
  * 鳴き元(Tacha)に応じて横向きにする牌のインデックスを返す。
  *
  * 上家（左）= 左端(0) / 対面 = 中央(1) / 下家（右）= 右端(末尾)。
@@ -43,6 +56,9 @@ export function getRotatedHaiIndex(
  *
  * カンツ かつ 副露情報なし のときのみ暗槓。
  * 加槓・大明槓は明槓なので含めない。
+ *
+ * `furo` には {@link resolveFuro} で決めた副露情報を渡す（この関数は
+ * `mentsu.furo` を見ない）。
  */
 export function isAnkan(
   mentsu: CompletedMentsu,

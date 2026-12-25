@@ -1,3 +1,21 @@
+## Unreleased
+
+### Added
+
+- `HaiBackProps` の `color` の型 `HaiBackColor` を公開した
+
+### Fixed
+
+- `Hai` に `alt=""` と `onClick` を同時に渡すと、ボタンのラベル（`accessibilityLabel`）まで
+  空になり、名前の無いボタンになっていた不具合を修正した。押せる牌のラベルは、`alt` が
+  空文字のとき牌の名前（`getHaiName`）にする。画像の `alt` は従来どおり空のまま
+- `Furo` が `furo` prop だけを見て `mentsu.furo` を無視していた不具合を修正した。
+  副露情報を持つ槓子を `mentsu` だけで渡すと暗槓（両端が裏向き）として描かれ、
+  順子・刻子でも横向きの牌が出なかった。`furo` prop が無いときは `mentsu.furo` を使う
+  （`furo` prop があればそちらを優先）。`Tehai` の描画は変わらない
+- README のコード例が、公開していない `HaiKind` を `@pai-forge/mahjong-react-ui` から
+  import していたのを、`@pai-forge/riichi-mahjong` からの import に直した
+
 ## 0.7.0 (2026-10-17)
 
 ### Added
