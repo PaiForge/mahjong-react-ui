@@ -44,8 +44,8 @@
     "test:coverage": "vitest --coverage",
     "lint": "eslint src --max-warnings=0",
     "lint:fix": "eslint src --fix",
-    "format": "prettier --write src stories",
-    "format:check": "prettier --check src stories",
+    "format": "prettier --write src",
+    "format:check": "prettier --check src",
     "typecheck": "tsc --noEmit",
     "prepublishOnly": "npm run build"
   },
