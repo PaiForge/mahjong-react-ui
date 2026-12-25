@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 import { HaiBack } from ".";
 import { HAI_SIZES } from "../../theme/haiDimensions";
 

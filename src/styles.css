@@ -1,3 +1,34 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* クラスを拾う範囲は src に限る（v3 の content: ["./src/**"] と同じ。既定の自動検出は
+   README や CHANGELOG の文章からもクラス名を拾う） */
+@import "tailwindcss" source("../src");
+
+/* 牌サイズのユーティリティ（w-hai-md、h-hai-md-rotated など）は、HAI_DIMENSIONS から
+   生成する tailwind.config.js が持つ。ここに寸法を書き写さない */
+@config "../tailwind.config.js";
+
+@theme {
+  /* Hai は StyleSheet で影を描くので shadow-hai は使わないが、v3 のときから配布する CSS に
+     .shadow-hai が出ている。配布物を変えないために残す（下の @source inline と対） */
+  --shadow-hai:
+    0 1px 2px rgba(0, 0, 0, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  --shadow-hai-back: 0 1px 2px rgba(0, 0, 0, 0.15);
+}
+
+/* shadow-hai はどのコンポーネントも使っていない（v3 は Hai.tsx のコメントから拾っていたが、
+   v4 の検出は拾わない）ので、明示して出力させる */
+@source inline("shadow-hai");
+
+/*
+  Tailwind CSS 4 は既定のボーダー色を currentcolor に変えた。配布する CSS の見た目を
+  v3 のときと変えないための互換スタイル（@tailwindcss/upgrade が追加したもの）。
+  外すときは、既定の色に頼っている要素へボーダー色のユーティリティを明示する。
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
