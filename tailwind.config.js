@@ -20,11 +20,10 @@ export default {
       // Tailwind の色クラスは使わない）。ここに色を足すと定義が 2 か所になり食い違う
       width: haiWidth,
       height: haiHeight,
-      spacing: {
-        "hai-gap": "2px",
-        "furo-gap": "8px",
-      },
       boxShadow: {
+        // Hai は StyleSheet で影を描くのでこのクラスは使わないが、Hai.tsx のコメントにある
+        // クラス名を Tailwind が拾い、配布する CSS に .shadow-hai が出ている。配布物を
+        // 変えないために残す
         hai: "0 1px 2px rgba(0, 0, 0, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.5)",
         "hai-back": "0 1px 2px rgba(0, 0, 0, 0.15)",
       },
