@@ -5,11 +5,12 @@ import type {
   CompletedMentsu,
   Furo as FuroType,
 } from "@pai-forge/riichi-mahjong";
+import type { HAI_SIZES } from "../theme/haiDimensions";
 
 /**
- * 牌のサイズバリアント
+ * 牌のサイズバリアント（`"xs"` 〜 `"xl"`）。一覧は `HAI_SIZES` が持つ
  */
-export type HaiSize = "xs" | "sm" | "md" | "lg" | "xl";
+export type HaiSize = (typeof HAI_SIZES)[number];
 
 /**
  * 牌コンポーネントのProps

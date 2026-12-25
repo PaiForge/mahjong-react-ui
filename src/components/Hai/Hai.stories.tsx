@@ -2,6 +2,7 @@ import type { FC } from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 import { HaiKind, type HaiKindId } from "@pai-forge/riichi-mahjong";
 import { Hai } from ".";
+import { HAI_SIZES } from "../../theme/haiDimensions";
 import type { HaiSize } from "../../types";
 import {
   createTileImageResolver,
@@ -15,7 +16,7 @@ const meta: Meta<typeof Hai> = {
   argTypes: {
     size: {
       control: { type: "select" },
-      options: ["xs", "sm", "md", "lg", "xl"],
+      options: HAI_SIZES,
     },
     hai: {
       control: { type: "number", min: 0, max: 33 },
@@ -110,11 +111,9 @@ export const AllSuits: Story = {
 export const Sizes: Story = {
   render: () => (
     <div className="flex items-end gap-2">
-      <Hai hai={HaiKind.Chun} size="xs" />
-      <Hai hai={HaiKind.Chun} size="sm" />
-      <Hai hai={HaiKind.Chun} size="md" />
-      <Hai hai={HaiKind.Chun} size="lg" />
-      <Hai hai={HaiKind.Chun} size="xl" />
+      {HAI_SIZES.map((size) => (
+        <Hai key={size} hai={HaiKind.Chun} size={size} />
+      ))}
     </div>
   ),
 };

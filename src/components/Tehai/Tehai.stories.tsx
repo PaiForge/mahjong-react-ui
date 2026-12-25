@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 import { HaiKind, MentsuType, FuroType, Tacha } from "@pai-forge/riichi-mahjong";
 import { Tehai } from ".";
+import { HAI_SIZES } from "../../theme/haiDimensions";
 import type { TehaiProps } from "../../types";
 
 const meta: Meta<typeof Tehai> = {
@@ -11,7 +12,7 @@ const meta: Meta<typeof Tehai> = {
     argTypes: {
         size: {
             control: { type: "select" },
-            options: ["xs", "sm", "md", "lg", "xl"],
+            options: HAI_SIZES,
         },
     },
 };
@@ -191,7 +192,7 @@ export const Interactive: Story = {
 export const Sizes: Story = {
     render: () => (
         <div className="flex flex-col gap-4">
-            {(["xs", "sm", "md", "lg", "xl"] as const).map((size) => (
+            {HAI_SIZES.map((size) => (
                 <div key={size} className="flex flex-col gap-1">
                     <span className="text-sm text-gray-600">{size}</span>
                     <Tehai

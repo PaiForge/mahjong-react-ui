@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { HaiKind, MentsuType, FuroType, Tacha } from "@pai-forge/riichi-mahjong";
 import { Furo } from ".";
+import { HAI_SIZES } from "../../theme/haiDimensions";
 
 const meta: Meta<typeof Furo> = {
     title: "Components/Furo",
@@ -9,7 +10,7 @@ const meta: Meta<typeof Furo> = {
     argTypes: {
         size: {
             control: { type: "select" },
-            options: ["xs", "sm", "md", "lg", "xl"],
+            options: HAI_SIZES,
         },
     },
 };
@@ -135,7 +136,7 @@ export const AllFuroTypes: Story = {
 export const Sizes: Story = {
     render: () => (
         <div className="flex flex-col gap-4">
-            {(["xs", "sm", "md", "lg", "xl"] as const).map((size) => (
+            {HAI_SIZES.map((size) => (
                 <div key={size} className="flex flex-col gap-1">
                     <span className="text-sm text-gray-600">{size}</span>
                     <Furo
