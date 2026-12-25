@@ -9,6 +9,8 @@
   副露情報を持つ槓子を `mentsu` だけで渡すと暗槓（両端が裏向き）として描かれ、
   順子・刻子でも横向きの牌が出なかった。`furo` prop が無いときは `mentsu.furo` を使う
   （`furo` prop があればそちらを優先）。`Tehai` の描画は変わらない
+- README のコード例が、公開していない `HaiKind` を `@pai-forge/mahjong-react-ui` から
+  import していたのを、`@pai-forge/riichi-mahjong` からの import に直した
 
 ## 0.7.0 (2026-10-17)
 
