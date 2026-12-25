@@ -18,15 +18,15 @@ export default defineConfig({
       // index から画像のモジュールを参照しないことは scripts/assert-no-inline-images.mjs が
       // ビルドの最後に検査する
       entry: {
-        index: resolve(__dirname, "src/index.ts"),
-        "bundled-images": resolve(__dirname, "src/bundled-images.ts"),
+        index: resolve(import.meta.dirname, "src/index.ts"),
+        "bundled-images": resolve(import.meta.dirname, "src/bundled-images.ts"),
       },
       name: "MahjongReactUI",
       formats: ["es", "cjs"],
       fileName: (format, entryName) =>
         `${entryName}.${format === "es" ? "js" : "cjs"}`,
     },
-    rollupOptions: {
+    rolldownOptions: {
       external: ["react", "react-dom", "react/jsx-runtime", "@pai-forge/riichi-mahjong", "react-native"],
       output: {
         globals: {
