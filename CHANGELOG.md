@@ -4,6 +4,27 @@
 
 - `HaiBackProps` の `color` の型 `HaiBackColor` を公開した
 
+### Changed
+
+- 配布する CSS（`@pai-forge/mahjong-react-ui/styles.css`）を Tailwind CSS 4 で生成するようにした。
+  利用側に次の影響がある
+  - **対応ブラウザの下限が上がる**: Safari 16.4 / Chrome 111 / Firefox 128 以上が必要になる
+    （Tailwind CSS 4 が `@property`・`color-mix()`・カスケードレイヤーに依存するため）。
+    これより古いブラウザを対象にするアプリは 0.7.x に留まる
+  - CSS 全体がカスケードレイヤー（`@layer theme, base, components, utilities`）に入る。
+    レイヤーに入っていない利用側の CSS は、詳細度にかかわらずこのライブラリのスタイル
+    （同梱しているリセット CSS を含む）より優先されるようになる
+  - 余白や色などの値を `:root` の CSS 変数（`--spacing`、`--radius-sm`、`--color-gray-*` など）
+    から引くようになる。利用側が同じ名前の変数を別の値で定義していると、`Tehai` / `Furo` の
+    牌の間隔などがその値に従う
+  - 同梱しているリセット CSS（preflight）が Tailwind CSS 4 のものになる（`button` に
+    `cursor: pointer` を付けなくなる、プレースホルダの色が文字色の 50% になる、など）。
+    既定のボーダー色は従来の値を保っている
+  - 牌サイズのクラス（`w-hai-*` / `h-hai-*`）の寸法、`shadow-hai` / `shadow-hai-back` の影、
+    `HaiBack` の色フィルタの値は変わらない。`HaiBack` が内部で使うクラス名は
+    `hue-rotate-[200deg]` → `hue-rotate-200`、`hue-rotate-[60deg]` → `hue-rotate-60`、
+    `rounded` → `rounded-sm` に変わった（出力する宣言は同じ）
+
 ### Fixed
 
 - `Hai` に `alt=""` と `onClick` を同時に渡すと、ボタンのラベル（`accessibilityLabel`）まで
