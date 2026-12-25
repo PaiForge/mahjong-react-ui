@@ -1,5 +1,5 @@
 import type { FC } from "react";
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 import { HaiKind, type HaiKindId } from "@pai-forge/riichi-mahjong";
 import { Hai } from ".";
 import { HAI_SIZES } from "../../theme/haiDimensions";

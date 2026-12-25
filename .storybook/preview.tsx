@@ -1,4 +1,4 @@
-import type { Preview } from "@storybook/react";
+import type { Preview } from "@storybook/react-vite";
 import { resolveBundledTileImage } from "../src/bundled-images";
 import { TileImageProvider } from "../src/components/TileImageProvider";
 import "../src/styles.css";
