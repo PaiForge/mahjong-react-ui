@@ -1,4 +1,10 @@
-import { HaiKind, HaiType, type HaiKindId } from "@pai-forge/riichi-mahjong";
+import {
+  HaiKind,
+  HaiType,
+  haiKindToNumber,
+  kindIdToHaiType,
+  type HaiKindId,
+} from "@pai-forge/riichi-mahjong";
 
 /**
  * 牌のドメイン知識（牌種の分類・数値化・名称）に関するユーティリティ。
@@ -7,37 +13,11 @@ import { HaiKind, HaiType, type HaiKindId } from "@pai-forge/riichi-mahjong";
  */
 
 /**
- * 牌種IDから牌種タイプを取得する
+ * 牌種タイプ（`kindIdToHaiType`）と数牌の数値（`haiKindToNumber`）の判定は
+ * `@pai-forge/riichi-mahjong` の実装をそのまま公開する。このパッケージで再実装しない
+ * （ドメインロジックはライブラリに委譲する。`docs/architecture.md` の設計原則 4）。
  */
-export function kindIdToHaiType(kind: HaiKindId): HaiType {
-  if (kind >= HaiKind.ManZu1 && kind <= HaiKind.ManZu9) {
-    return HaiType.Manzu;
-  }
-  if (kind >= HaiKind.PinZu1 && kind <= HaiKind.PinZu9) {
-    return HaiType.Pinzu;
-  }
-  if (kind >= HaiKind.SouZu1 && kind <= HaiKind.SouZu9) {
-    return HaiType.Souzu;
-  }
-  return HaiType.Jihai;
-}
-
-/** 数牌の牌種ごとの開始ID（1の牌のHaiKindId） */
-const SUUHAI_START_KIND: Partial<Record<HaiType, HaiKindId>> = {
-  [HaiType.Manzu]: HaiKind.ManZu1,
-  [HaiType.Pinzu]: HaiKind.PinZu1,
-  [HaiType.Souzu]: HaiKind.SouZu1,
-};
-
-/**
- * 牌種IDから数値(1-9)を取得する
- * 字牌の場合は undefined を返す
- */
-export function haiKindToNumber(kind: HaiKindId): number | undefined {
-  const start = SUUHAI_START_KIND[kindIdToHaiType(kind)];
-  if (start === undefined) return undefined;
-  return kind - start + 1;
-}
+export { kindIdToHaiType, haiKindToNumber };
 
 /**
  * 字牌の名前を取得する
