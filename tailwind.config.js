@@ -16,19 +16,8 @@ export default {
   content: ["./src/**/*.{js,ts,jsx,tsx}", "./stories/**/*.{js,ts,jsx,tsx}"],
   theme: {
     extend: {
-      colors: {
-        hai: {
-          bg: "#f8f6f0",
-          border: "#c9c5b8",
-          shadow: "rgba(0, 0, 0, 0.1)",
-          manzu: "#8B4513",
-          pinzu: "#DC143C",
-          souzu: "#228B22",
-          jihai: "#1a1a1a",
-          selected: "#2563EB",
-          highlighted: "#FEF3C7",
-        },
-      },
+      // 牌の色は src/theme/colors.ts の HAI_COLORS だけが持つ（Hai は StyleSheet で描き、
+      // Tailwind の色クラスは使わない）。ここに色を足すと定義が 2 か所になり食い違う
       width: haiWidth,
       height: haiHeight,
       spacing: {
