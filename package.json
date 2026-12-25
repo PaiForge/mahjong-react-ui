@@ -54,8 +54,7 @@
     "react-dom": "^18.0.0 || ^19.0.0"
   },
   "dependencies": {
-    "@pai-forge/riichi-mahjong": "^1.0.0",
-    "ajv": "^8.17.1"
+    "@pai-forge/riichi-mahjong": "^1.0.0"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.2",
@@ -83,7 +82,7 @@
     "tailwindcss": "^4.3.5",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.18.2",
-    "vite": "^6.0.6",
+    "vite": "^6.4.6",
     "vite-plugin-dts": "^4.4.0",
     "vitest": "^4.0.17"
   },
