@@ -4,6 +4,15 @@
 
 - `HaiBackProps` の `color` の型 `HaiBackColor` を公開した
 
+### Changed
+
+- `Hai` の影を `shadow*`（`shadowColor` など）と `elevation` から `boxShadow` に変えた。
+  react-native-web が `shadow*` を非推奨にし、牌を描くたびに開発時の警告
+  （`"shadow*" style props are deprecated. Use "boxShadow".`）を出していたため。
+  Web の見た目は変わらない（出力される `box-shadow` は同じ値）。React Native では
+  `boxShadow` を描ける 0.76 以降（New Architecture）が必要で、それより古い環境では影が出ない。
+  Android の影は `elevation` ではなく `boxShadow` で描かれる
+
 ### Fixed
 
 - `Hai` に `alt=""` と `onClick` を同時に渡すと、ボタンのラベル（`accessibilityLabel`）まで
