@@ -30,6 +30,12 @@
     `HaiBack` の色フィルタの値は変わらない。`HaiBack` が内部で使うクラス名は
     `hue-rotate-[200deg]` → `hue-rotate-200`、`hue-rotate-[60deg]` → `hue-rotate-60`、
     `rounded` → `rounded-sm` に変わった（出力する宣言は同じ）
+- **破壊的変更**: ESM 専用にし、CommonJS 版（`dist/index.cjs` / `dist/bundled-images.cjs`）の
+  同梱をやめた。依存する `@pai-forge/riichi-mahjong` が ESM 専用のため、Node.js で `require()`
+  すると必ず `ERR_PACKAGE_PATH_NOT_EXPORTED` で失敗していた。`exports` の条件を `import` /
+  `require` から `default` に変え、ES モジュールの `require()` に標準で対応した Node.js
+  （20.19 以降の 20 系、または 22.12 以降）では `require()` でも読めるようにした。
+  `import` で使っている場合の変更は不要
 
 ### Fixed
 
