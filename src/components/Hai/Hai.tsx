@@ -167,12 +167,10 @@ const styles = StyleSheet.create({
     padding: 2, // p-0.5
     justifyContent: "center",
     alignItems: "center",
-    // Shadow (shadow-hai)
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.15,
-    shadowRadius: 2,
-    elevation: 2,
+    // Shadow (shadow-hai)。react-native-web が shadow* を非推奨にしたので boxShadow で描く。
+    // React Native では 0.76 以降（New Architecture）で描かれる。Android の elevation は
+    // boxShadow と二重になるので併用しない
+    boxShadow: "0px 1px 2px rgba(0,0,0,0.15)",
   },
   image: {
     width: "100%",
