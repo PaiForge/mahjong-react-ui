@@ -36,7 +36,6 @@ export interface HaiProps {
   readonly dimmed?: boolean;
   readonly selected?: boolean;
   readonly onClick?: (hai: HaiKindId) => void;
-  readonly className?: string;
   readonly style?: StyleProp<ViewStyle>;
 }
 
